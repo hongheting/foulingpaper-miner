@@ -1,0 +1,57 @@
+{
+ "source_pdf": "DEMO_s41529-025-00699-z.pdf",
+ "title": "[DEMO] Catalytic Cu-ion regulation in laser-directed energy deposited stainless steel coatings for sustainable surface biofouling mitigation",
+ "authors": [
+  "Heting Hong",
+  "Lijia Chen",
+  "Zheng Zhou",
+  "Chunguang Yang",
+  "Yange Yang",
+  "Lingrui Zha",
+  "Xinrui Zhang",
+  "Min Liu",
+  "Jinlong Zhao",
+  "Guijun Bi",
+  "Ke Yang"
+ ],
+ "year": 2025,
+ "journal": "npj Materials Degradation",
+ "doi": "10.1038/s41529-025-00699-z",
+ "binder_resin": null,
+ "active_agent": "Cu",
+ "agent_loading": "5 wt%, 10 wt%",
+ "additives": null,
+ "substrate": "stainless steel",
+ "application_method": "laser-directed energy deposition (LDED)",
+ "organisms": [
+  "P. aeruginosa",
+  "Navicula",
+  "Ulva",
+  "Gracilaria",
+  "Sargassum"
+ ],
+ "test_type": "both",
+ "immersion_mode": "dynamic",
+ "duration": "7 days",
+ "test_location": null,
+ "conditions_notes": "Evaluated in a dynamic antifouling evaluation system simulating mixed algae biofilms.",
+ "fouling_outcome": "Biofouling coverage on the Cu-bearing SS coatings decreased to 2.5% after 7 days, with fouling inhibition rates increasing from 58.3% to 82.1% as Cu content rose.",
+ "release_rate": "Reduced and more controlled Cu ion release rates compared to commercial copolymer coatings",
+ "adhesion_strength": null,
+ "contact_angle": null,
+ "key_results": [
+  "304L-5Cu SS and 304L-10Cu SS coatings exhibited dense microstructures with uniform Cu distribution.",
+  "Antibacterial rates reached 99.1% for 304L-5Cu SS and 99.9% for 304L-10Cu SS against P. aeruginosa within 24 h.",
+  "Fouling inhibition rates increased from 58.3% to 82.1% with increasing Cu content in a dynamic evaluation system.",
+  "Antifouling performance is attributed to catalytic generation of reactive oxygen species (ROS) induced by Cu ions."
+ ],
+ "limitations": "Excessive Cu (20 wt%) led to thermal conductivity and laser reflectivity increases, through-thickness cracks, and severe uneven Cu distribution.",
+ "relevance_tags": [
+  "Antifouling coatings",
+  "Copper-bearing stainless steel",
+  "Laser-directed energy deposition",
+  "Reactive oxygen species",
+  "Marine biofouling"
+ ],
+ "one_sentence_summary": "Pre-alloyed Cu-bearing stainless steel coatings fabricated via laser-directed energy deposition demonstrate sustainable marine biofouling mitigation through controlled catalytic Cu-ion regulation and reactive oxygen species generation."
+}
