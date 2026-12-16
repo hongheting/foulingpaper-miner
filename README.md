@@ -75,6 +75,49 @@ The server-side extraction code is provider-agnostic: `server/src/extract.js` po
 | `GET /api/export/csv` · `GET /api/export/json` | Export the library |
 | `GET /api/demo` · `POST /api/demo/run` | No-key demo record |
 
+
+## MCP Server
+
+FoulingPaper Miner is also available as a [Model Context Protocol](https://modelcontextprotocol.io) server, so MCP clients (Claude, Cursor, Cline, …) can search the record library and run extractions directly:
+
+```
+https://mcp.jassyhong.top/gradio_api/mcp/sse
+```
+
+| Tool | Description | API key |
+|------|-------------|---------|
+| `search_records` | Search the library of structured antifouling-paper records (free text + organism / resin / active-agent / year filters) | No |
+| `get_record` | Fetch one full record by id | No |
+| `get_demo_paper` | Get the pre-extracted demo record (a real published paper) | No |
+| `extract_paper_text` | Extract a structured record from paper text against the same 25-field schema; unstated fields stay `null` | Bring your own OpenAI-compatible key (passed per call, never stored) |
+
+**Cursor / Cline** — add a remote MCP server with the URL above, or in config:
+
+```json
+{
+  "mcpServers": {
+    "foulingpaper-miner": {
+      "url": "https://mcp.jassyhong.top/gradio_api/mcp/sse"
+    }
+  }
+}
+```
+
+**Claude Desktop** — bridge with `mcp-remote`:
+
+```json
+{
+  "mcpServers": {
+    "foulingpaper-miner": {
+      "command": "npx",
+      "args": ["-y", "mcp-remote", "https://mcp.jassyhong.top/gradio_api/mcp/sse"]
+    }
+  }
+}
+```
+
+Built with Gradio (`mcp_server=True`) as the Unit 2–3 project for the Hugging Face × Anthropic MCP Course.
+
 ## Data location
 
 `server/data/library.db` — SQLite database (records + settings)
