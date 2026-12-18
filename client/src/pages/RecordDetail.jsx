@@ -139,7 +139,7 @@ export default function RecordDetail() {
   const [editing, setEditing] = useState(false);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
-  const [saved, setSaved] = useState(false);
+  const [saved, setSaved] = useState(false);   const [bibtexCopied, setBibtexCopied] = useState(false);
 
   useEffect(() => {
     api.getRecord(id)
@@ -151,7 +151,7 @@ export default function RecordDetail() {
     setDraft(d => ({ ...d, [name]: value }));
   }
 
-  async function handleSave() {
+  async function handleCopyBibTeX() {     if (!record) return;     const authors = Array.isArray(record.authors) ? record.authors.join(' and ') : (record.authors || '');     const firstAuthor = (Array.isArray(record.authors) ? record.authors[0] : String(record.authors || '').split(',')[0]) || 'record';     const citationKey = (firstAuthor.trim().split(/\s+/).pop() + (record.year || '')).replace(/[^A-Za-z0-9]/g, '') || 'record';     const escapeBibTeX = (value) => String(value).replace(/([{}])/g, '\$1');     const fields = [['title', record.title], ['author', authors], ['journal', record.journal], ['year', record.year], ['doi', record.doi]]       .filter(([, value]) => value !== undefined && value !== null && String(value).trim() !== '');     const bibtex = '@article{' + citationKey + ',' + String.fromCharCode(10) + fields.map(([name, value]) => '  ' + name + ' = {' + escapeBibTeX(value) + '}').join(',' + String.fromCharCode(10)) + String.fromCharCode(10) + '}';     try {       await navigator.clipboard.writeText(bibtex);       setBibtexCopied(true);       setTimeout(() => setBibtexCopied(false), 2000);     } catch (e) {       setError(e.message);     }   }    async function handleSave() {
     setSaving(true);
     setError('');
     try {
@@ -210,7 +210,7 @@ export default function RecordDetail() {
         <div className="flex gap-2">
           {!editing ? (
             <>
-              <button className="primary" onClick={() => setEditing(true)}>Edit</button>
+              <button onClick={handleCopyBibTeX}>{bibtexCopied ? '✓ Copied' : 'Copy as BibTeX'}</button>               <button className="primary" onClick={() => setEditing(true)}>Edit</button>
               <button className="danger" onClick={handleDelete}>Delete</button>
             </>
           ) : (
